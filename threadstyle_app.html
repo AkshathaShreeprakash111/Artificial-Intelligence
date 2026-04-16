@@ -1,0 +1,371 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,sans-serif)}
+.app{max-width:900px;margin:0 auto;padding:1rem}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0 1.25rem;border-bottom:.5px solid var(--color-border-tertiary)}
+.logo{font-size:18px;font-weight:500;color:var(--color-text-primary);letter-spacing:-.3px}
+.logo span{color:#D4537E}
+.nav-tabs{display:flex;gap:4px}
+.tab{padding:6px 14px;border-radius:var(--border-radius-md);font-size:13px;cursor:pointer;border:.5px solid transparent;color:var(--color-text-secondary);background:none;transition:all .15s}
+.tab.active{background:var(--color-background-secondary);border-color:var(--color-border-tertiary);color:var(--color-text-primary);font-weight:500}
+.tab:hover:not(.active){color:var(--color-text-primary)}
+
+.page{display:none}.page.active{display:block}
+
+/* STYLER PAGE */
+.styler{display:grid;grid-template-columns:220px 1fr;gap:1rem;margin-top:1.25rem}
+.panel{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem;overflow:hidden}
+.panel-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.75rem}
+.cat-btn{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.75rem}
+.cat-pill{padding:4px 10px;border-radius:20px;font-size:12px;cursor:pointer;border:.5px solid var(--color-border-tertiary);background:none;color:var(--color-text-secondary);transition:all .12s}
+.cat-pill.active{background:#FBEAF0;border-color:#ED93B1;color:#993556}
+.items-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.item-card{border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:6px;cursor:pointer;transition:all .12s;background:var(--color-background-primary)}
+.item-card:hover{border-color:var(--color-border-secondary)}
+.item-card.selected{border-color:#D4537E;background:#FBEAF0}
+.item-thumb{width:100%;aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:4px}
+.item-name{font-size:11px;color:var(--color-text-secondary);text-align:center}
+
+.canvas-area{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem}
+.mannequin{width:100%;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.outfit-display{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.outfit-slot{width:140px;min-height:60px;border:1.5px dashed var(--color-border-tertiary);border-radius:var(--border-radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--color-text-secondary);transition:all .15s;padding:8px}
+.outfit-slot.filled{border-style:solid;border-color:var(--color-border-secondary);background:var(--color-background-secondary)}
+.slot-emoji{font-size:36px;line-height:1}
+.slot-label{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+.canvas-actions{display:flex;gap:8px;margin-top:1rem;justify-content:center}
+.btn{padding:7px 16px;border-radius:var(--border-radius-md);font-size:13px;cursor:pointer;border:.5px solid var(--color-border-secondary);background:none;color:var(--color-text-primary);transition:all .12s}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-primary{background:#D4537E;border-color:#D4537E;color:#fff}
+.btn-primary:hover{background:#993556;border-color:#993556}
+.color-strip{display:flex;gap:6px;margin-top:.75rem;justify-content:center;flex-wrap:wrap}
+.swatch{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .12s}
+.swatch.active{border-color:var(--color-border-primary);transform:scale(1.15)}
+.palette-label{font-size:11px;color:var(--color-text-secondary);text-align:center;margin-top:.5rem}
+
+/* COMMUNITY PAGE */
+.feed{margin-top:1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.post-card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.post-img{width:100%;height:180px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:36px;padding:1rem}
+.post-body{padding:.75rem 1rem}
+.post-user{display:flex;align-items:center;gap:8px;margin-bottom:.5rem}
+.avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500}
+.post-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.post-time{font-size:11px;color:var(--color-text-secondary);margin-left:auto}
+.post-title{font-size:14px;font-weight:500;margin-bottom:4px;color:var(--color-text-primary)}
+.post-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5;margin-bottom:.75rem}
+.post-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:.75rem}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:#FBEAF0;color:#993556;border:.5px solid #ED93B1}
+.post-actions{display:flex;gap:.75rem;align-items:center;border-top:.5px solid var(--color-border-tertiary);padding-top:.6rem}
+.action-btn{background:none;border:none;cursor:pointer;font-size:12px;color:var(--color-text-secondary);display:flex;align-items:center;gap:4px;padding:2px 4px;border-radius:4px;transition:all .12s}
+.action-btn:hover{color:var(--color-text-primary)}
+.action-btn.liked{color:#D4537E}
+.stars{color:#EF9F27;font-size:13px}
+.ratings{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-text-secondary);margin-bottom:.6rem}
+
+.comment-box{margin-top:.5rem;border-top:.5px solid var(--color-border-tertiary);padding-top:.6rem}
+.comment-input{width:100%;border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:5px 8px;font-size:12px;background:var(--color-background-secondary);color:var(--color-text-primary);resize:none;font-family:inherit}
+.comment-send{margin-top:4px;width:100%;padding:5px;border-radius:var(--border-radius-md);font-size:12px;cursor:pointer;border:.5px solid #D4537E;background:#D4537E;color:#fff}
+.comment-send:hover{background:#993556}
+.comment-item{font-size:11px;color:var(--color-text-secondary);margin-top:4px;padding:4px 6px;background:var(--color-background-secondary);border-radius:4px}
+.comment-item strong{color:var(--color-text-primary);font-weight:500}
+
+.upload-bar{background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.75rem 1rem;margin-top:1rem;display:flex;align-items:center;gap:.75rem;font-size:13px;color:var(--color-text-secondary)}
+
+.hero-msg{text-align:center;padding:1.5rem 1rem 1rem}
+.hero-msg h2{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:.25rem}
+.hero-msg p{font-size:13px;color:var(--color-text-secondary)}
+</style>
+
+<div class="app">
+  <h2 class="sr-only">ThreadStyle — outfit builder and community style sharing app</h2>
+  <nav class="nav">
+    <div class="logo">thread<span>style</span></div>
+    <div class="nav-tabs">
+      <button class="tab active" onclick="switchPage('styler',this)">Style It</button>
+      <button class="tab" onclick="switchPage('community',this)">Community</button>
+    </div>
+  </nav>
+
+  <!-- STYLER PAGE -->
+  <div id="styler" class="page active">
+    <div class="hero-msg">
+      <h2>Build your perfect outfit</h2>
+      <p>Pick pieces from the wardrobe and drag them onto the canvas</p>
+    </div>
+    <div class="styler">
+      <div>
+        <div class="panel">
+          <div class="panel-title">Wardrobe</div>
+          <div class="cat-btn">
+            <button class="cat-pill active" onclick="filterCat('top',this)">Tops</button>
+            <button class="cat-pill" onclick="filterCat('bottom',this)">Bottoms</button>
+            <button class="cat-pill" onclick="filterCat('shoes',this)">Shoes</button>
+            <button class="cat-pill" onclick="filterCat('acc',this)">Accessories</button>
+          </div>
+          <div class="items-grid" id="items-grid"></div>
+        </div>
+        <div class="panel" style="margin-top:8px">
+          <div class="panel-title">Color palette</div>
+          <div class="color-strip" id="color-strip"></div>
+          <div class="palette-label" id="palette-label">Select a color theme</div>
+        </div>
+      </div>
+      <div class="canvas-area">
+        <div class="panel-title" style="text-align:center">Your look</div>
+        <div class="mannequin">
+          <div class="outfit-display">
+            <div class="outfit-slot" id="slot-acc" onclick="clearSlot('acc')">
+              <div class="slot-emoji" id="emoji-acc">✨</div>
+              <div class="slot-label">Accessory</div>
+            </div>
+            <div class="outfit-slot" id="slot-top" onclick="clearSlot('top')">
+              <div class="slot-emoji" id="emoji-top">👕</div>
+              <div class="slot-label">Top</div>
+            </div>
+            <div class="outfit-slot" id="slot-bottom" onclick="clearSlot('bottom')">
+              <div class="slot-emoji" id="emoji-bottom">👖</div>
+              <div class="slot-label">Bottom</div>
+            </div>
+            <div class="outfit-slot" id="slot-shoes" onclick="clearSlot('shoes')">
+              <div class="slot-emoji" id="emoji-shoes">👟</div>
+              <div class="slot-label">Shoes</div>
+            </div>
+          </div>
+        </div>
+        <div class="canvas-actions">
+          <button class="btn" onclick="clearOutfit()">Clear all</button>
+          <button class="btn" onclick="randomize()">Randomize</button>
+          <button class="btn btn-primary" onclick="shareOutfit()">Share to community ↗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMUNITY PAGE -->
+  <div id="community" class="page">
+    <div class="upload-bar">
+      <span style="font-size:16px">📸</span>
+      <span>Share your latest look with the community</span>
+      <button class="btn btn-primary" style="margin-left:auto;padding:5px 14px" onclick="alert('Upload feature — connect your backend!')">Upload look</button>
+    </div>
+    <div class="feed" id="feed"></div>
+  </div>
+</div>
+
+<script>
+const items = {
+  top:[
+    {id:'t1',name:'White tee',emoji:'👕',color:'#fff'},
+    {id:'t2',name:'Crop blazer',emoji:'🧥',color:'#333'},
+    {id:'t3',name:'Floral blouse',emoji:'🌸',color:'#f9c'},
+    {id:'t4',name:'Striped knit',emoji:'🧶',color:'#a8d'},
+    {id:'t5',name:'Denim jacket',emoji:'🫐',color:'#4a7'},
+    {id:'t6',name:'Tank top',emoji:'🎽',color:'#e8c'},
+  ],
+  bottom:[
+    {id:'b1',name:'Blue jeans',emoji:'👖',color:'#4a7bdc'},
+    {id:'b2',name:'Mini skirt',emoji:'🩱',color:'#f67'},
+    {id:'b3',name:'Cargo pants',emoji:'🪖',color:'#7a9'},
+    {id:'b4',name:'Pleated midi',emoji:'🌀',color:'#d4a'},
+    {id:'b5',name:'Shorts',emoji:'🩲',color:'#fa9'},
+    {id:'b6',name:'Wide leg',emoji:'🪩',color:'#9ab'},
+  ],
+  shoes:[
+    {id:'s1',name:'White sneakers',emoji:'👟',color:'#fff'},
+    {id:'s2',name:'Heeled boots',emoji:'👢',color:'#8b4'},
+    {id:'s3',name:'Strappy heels',emoji:'👠',color:'#e67'},
+    {id:'s4',name:'Platform shoes',emoji:'🥿',color:'#ca8'},
+    {id:'s5',name:'Loafers',emoji:'🪲',color:'#654'},
+    {id:'s6',name:'Sneaker boots',emoji:'🥾',color:'#876'},
+  ],
+  acc:[
+    {id:'a1',name:'Gold necklace',emoji:'📿',color:'#fc3'},
+    {id:'a2',name:'Sunglasses',emoji:'🕶️',color:'#222'},
+    {id:'a3',name:'Tote bag',emoji:'👜',color:'#c94'},
+    {id:'a4',name:'Beanie hat',emoji:'🧢',color:'#69c'},
+    {id:'a5',name:'Scarf',emoji:'🧣',color:'#e56'},
+    {id:'a6',name:'Belt',emoji:'🪢',color:'#964'},
+  ]
+};
+
+const palettes=[
+  {name:'Monochrome',colors:['#222','#555','#888','#bbb','#eee']},
+  {name:'Earthy tones',colors:['#8B5E3C','#C89F6A','#D4B896','#6B7A5E','#A0917A']},
+  {name:'Pastel dreams',colors:['#FFB3C6','#BDE0FE','#CAFFBF','#FFC6FF','#FDFFB6']},
+  {name:'Bold & bright',colors:['#FF006E','#FB5607','#FFBE0B','#8338EC','#3A86FF']},
+  {name:'Neutral cool',colors:['#CDB4DB','#A8DADC','#E9C46A','#F4A261','#264653']},
+];
+
+const posts=[
+  {user:'Mia R.',avatar:'MR',avatarBg:'#FBEAF0',avatarColor:'#993556',time:'2h ago',
+   outfit:['🕶️','👕','👖','👟'],title:'Summer casual vibes',
+   desc:'Keeping it simple with a crisp white tee and classic denim. The shades tie the whole look together!',
+   tags:['#minimal','#casual','#summer'],likes:42,comments:['Sophia: Obsessed with this combo!','Aiko: Where\'s the tee from?'],rating:4.5},
+  {user:'Priya S.',avatar:'PS',avatarBg:'#E6F1FB',avatarColor:'#185FA5',time:'5h ago',
+   outfit:['📿','🧥','🩱','👢'],title:'Office to dinner look',
+   desc:'A crop blazer over a mini skirt — so versatile. Paired with boots for that extra edge.',
+   tags:['#office','#chic','#blazer'],likes:87,comments:['Jordan: That blazer is everything!'],rating:4.8},
+  {user:'Lena K.',avatar:'LK',avatarBg:'#EAF3DE',avatarColor:'#3B6D11',time:'1d ago',
+   outfit:['🧢','🧶','🪩','🥿'],title:'Cozy autumn palette',
+   desc:'Earthy tones all the way. A striped knit + wide leg trousers is my go-to combo for fall.',
+   tags:['#autumn','#cozy','#knit'],likes:65,comments:['Mia: I need those trousers!','Dev: Rating the quality — super soft, 5 stars'],rating:4.2},
+  {user:'Aiko T.',avatar:'AT',avatarBg:'#FAEEDA',avatarColor:'#854F0B',time:'2d ago',
+   outfit:['👜','🌸','🩲','👠'],title:'Weekend brunch fit',
+   desc:'Florals and a cute tote for a laid-back brunch day. Heels make it feel a little more put together.',
+   tags:['#brunch','#floral','#weekend'],likes:54,comments:['Priya: So cute for spring!'],rating:4.6},
+];
+
+let outfit={top:null,bottom:null,shoes:null,acc:null};
+let currentCat='top';
+let likedPosts=new Set();
+
+function switchPage(name,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  el.classList.add('active');
+}
+
+function filterCat(cat,el){
+  currentCat=cat;
+  document.querySelectorAll('.cat-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderItems();
+}
+
+function renderItems(){
+  const grid=document.getElementById('items-grid');
+  grid.innerHTML='';
+  items[currentCat].forEach(item=>{
+    const sel=outfit[currentCat]&&outfit[currentCat].id===item.id;
+    grid.innerHTML+=`<div class="item-card${sel?' selected':''}" onclick="selectItem('${currentCat}','${item.id}')">
+      <div class="item-thumb" style="background:${item.color}22">${item.emoji}</div>
+      <div class="item-name">${item.name}</div>
+    </div>`;
+  });
+}
+
+function selectItem(cat,id){
+  const item=items[cat].find(i=>i.id===id);
+  outfit[cat]=item;
+  updateSlot(cat,item);
+  renderItems();
+}
+
+function updateSlot(cat,item){
+  const slot=document.getElementById('slot-'+cat);
+  document.getElementById('emoji-'+cat).textContent=item?item.emoji:(cat==='top'?'👕':cat==='bottom'?'👖':cat==='shoes'?'👟':'✨');
+  if(item){slot.classList.add('filled');}else{slot.classList.remove('filled');}
+}
+
+function clearSlot(cat){
+  outfit[cat]=null;
+  updateSlot(cat,null);
+  renderItems();
+}
+
+function clearOutfit(){
+  ['top','bottom','shoes','acc'].forEach(c=>{outfit[c]=null;updateSlot(c,null);});
+  renderItems();
+}
+
+function randomize(){
+  ['top','bottom','shoes','acc'].forEach(cat=>{
+    const arr=items[cat];
+    outfit[cat]=arr[Math.floor(Math.random()*arr.length)];
+    updateSlot(cat,outfit[cat]);
+  });
+  renderItems();
+}
+
+function shareOutfit(){
+  const filled=Object.values(outfit).filter(Boolean);
+  if(filled.length<2){alert('Pick at least 2 pieces before sharing!');return;}
+  switchPage('community',document.querySelectorAll('.tab')[1]);
+  document.querySelectorAll('.tab')[0].classList.remove('active');
+  document.querySelectorAll('.tab')[1].classList.add('active');
+}
+
+function renderPalettes(){
+  const strip=document.getElementById('color-strip');
+  strip.innerHTML='';
+  palettes.forEach((p,i)=>{
+    const sw=document.createElement('div');
+    sw.style.display='flex';sw.style.gap='3px';sw.style.cursor='pointer';sw.style.padding='2px';sw.style.borderRadius='4px';sw.style.border='.5px solid transparent';
+    sw.setAttribute('title',p.name);
+    sw.onclick=()=>{
+      document.querySelectorAll('.palette-group').forEach(g=>g.style.borderColor='transparent');
+      sw.style.borderColor='var(--color-border-primary)';
+      document.getElementById('palette-label').textContent=p.name;
+    };
+    sw.className='palette-group';
+    p.colors.forEach(c=>{
+      const dot=document.createElement('div');
+      dot.style.cssText=`width:14px;height:14px;border-radius:50%;background:${c};border:.5px solid var(--color-border-tertiary)`;
+      sw.appendChild(dot);
+    });
+    strip.appendChild(sw);
+  });
+}
+
+function renderFeed(){
+  const feed=document.getElementById('feed');
+  feed.innerHTML='';
+  posts.forEach((p,i)=>{
+    const stars='★'.repeat(Math.round(p.rating))+'☆'.repeat(5-Math.round(p.rating));
+    const liked=likedPosts.has(i);
+    feed.innerHTML+=`<div class="post-card">
+      <div class="post-img" style="background:var(--color-background-secondary)">${p.outfit.map(e=>`<span style="font-size:32px">${e}</span>`).join('')}</div>
+      <div class="post-body">
+        <div class="post-user">
+          <div class="avatar" style="background:${p.avatarBg};color:${p.avatarColor}">${p.avatar}</div>
+          <span class="post-name">${p.user}</span>
+          <span class="post-time">${p.time}</span>
+        </div>
+        <div class="ratings"><span class="stars">${stars}</span><span>${p.rating} / 5 quality rating</span></div>
+        <div class="post-title">${p.title}</div>
+        <div class="post-desc">${p.desc}</div>
+        <div class="post-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <div class="post-actions">
+          <button class="action-btn ${liked?'liked':''}" onclick="toggleLike(${i},this)">♥ <span id="like-count-${i}">${p.likes+(liked?1:0)}</span></button>
+          <button class="action-btn" onclick="toggleComment(${i})">💬 Comment</button>
+        </div>
+        <div class="comment-box" id="cbox-${i}" style="display:none">
+          ${p.comments.map(c=>`<div class="comment-item">${c}</div>`).join('')}
+          <textarea class="comment-input" id="cinput-${i}" rows="2" placeholder="Add a comment or quality review…"></textarea>
+          <button class="comment-send" onclick="postComment(${i})">Post comment</button>
+        </div>
+      </div>
+    </div>`;
+  });
+}
+
+function toggleLike(i,btn){
+  const count=document.getElementById('like-count-'+i);
+  if(likedPosts.has(i)){likedPosts.delete(i);btn.classList.remove('liked');count.textContent=posts[i].likes;}
+  else{likedPosts.add(i);btn.classList.add('liked');count.textContent=posts[i].likes+1;}
+}
+
+function toggleComment(i){
+  const box=document.getElementById('cbox-'+i);
+  box.style.display=box.style.display==='none'?'block':'none';
+}
+
+function postComment(i){
+  const inp=document.getElementById('cinput-'+i);
+  const val=inp.value.trim();
+  if(!val)return;
+  const box=document.getElementById('cbox-'+i);
+  const div=document.createElement('div');
+  div.className='comment-item';
+  div.innerHTML=`<strong>You:</strong> ${val}`;
+  box.insertBefore(div,inp);
+  inp.value='';
+}
+
+renderItems();
+renderPalettes();
+renderFeed();
+</script>
